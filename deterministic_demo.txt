@@ -1,0 +1,177 @@
+DETERMINISTIC INBOX DRAFT REPORT
+Messages processed: 24 | Messages sent: 0 | No API calls made
+Status replies use exact ticket matches. Review all drafts before sending.
+
+========================================================================
+m01 | Where is my technician?
+Handling: Human review - service escalation
+Ticket data: SR-40112 -> scheduled (exact match) | Split AC | visit 2026-12-11 10:00-13:00
+Reply draft:
+  I'm sorry this has been frustrating. A support lead should review the repeat visit or technician concern and follow up.
+
+========================================================================
+m02 | Refund
+Handling: Human review - refund request
+Ticket data: no service request number found
+Reply draft:
+  Thanks for sharing order KH-77821. The available service-ticket data has no refund records, so I can't confirm the refund status or timing. The returns team would need to check the return and payment records.
+
+========================================================================
+m03 | washing machine leaking AGAIN
+Handling: Human review - service escalation
+Ticket data: SR-39877 -> closed (exact match) | Front-load washer | visit 2026-12-04 10:00-13:00
+Reply draft:
+  I'm sorry this has been frustrating. A support lead should review the repeat visit or technician concern and follow up.
+
+========================================================================
+m04 | technician kab aayega
+Handling: Status draft - review before use
+Ticket data: SR-40130 -> unassigned (exact match) | Refrigerator
+Reply draft:
+  Hi, your Refrigerator repair (ticket SR-40130) is currently not yet assigned. No visit date is listed in the export. These details are from the ticket export from Dec 11, 2026 at 7:00 AM.
+
+========================================================================
+m05 | Status of my service request
+Handling: Status draft - review before use
+Ticket data: SR-40087 -> scheduled (exact match) | Split AC | visit 2026-12-12 14:00-17:00
+Reply draft:
+  Hi, your Split AC repair (ticket SR-40087) is currently scheduled. The visit is set for 2026-12-12 (14:00-17:00). These details are from the ticket export from Dec 11, 2026 at 7:00 AM.
+
+========================================================================
+m06 | Invoice 2291 - payment reminder
+Handling: Human review - finance
+Ticket data: no service request number found
+Reply draft:
+  Thanks for the reminder. The supplied data doesn't show payment status; the finance team would need to check the invoice.
+
+========================================================================
+m07 | Re: Where is my technician?
+Handling: Human review - service escalation
+Ticket data: SR-40112 -> scheduled (exact match) | Split AC | visit 2026-12-11 10:00-13:00
+Reply draft:
+  I'm sorry this has been frustrating. A support lead should review the repeat visit or technician concern and follow up.
+
+========================================================================
+m08 | Warranty claim documents
+Handling: Human review - privacy review
+Ticket data: SR-40141 -> awaiting_documents (exact match) | Front-load washer
+Reply draft:
+  Thanks for reaching out. Please avoid sending identity numbers by email. A support specialist should review the warranty documents.
+
+========================================================================
+m09 | When will my service happen
+Handling: Status draft - review before use
+Ticket data: SR-40155 -> scheduled (exact match) | Dishwasher | visit 2026-12-15 10:00-13:00
+Reply draft:
+  Hi, your Dishwasher repair (ticket SR-40155) is currently scheduled. The visit is set for 2026-12-15 (10:00-13:00). These details are from the ticket export from Dec 11, 2026 at 7:00 AM.
+
+========================================================================
+m10 | Status
+Handling: Status draft - review before use
+Ticket data: SR-40102 -> awaiting_part (exact match) | Chimney
+Reply draft:
+  Hi, your Chimney repair (ticket SR-40102) is currently waiting for a part. No visit date is listed in the export. These details are from the ticket export from Dec 11, 2026 at 7:00 AM.
+
+========================================================================
+m11 | Burning smell from the microwave
+Handling: Human review - safety escalation
+Ticket data: no service request number found
+Reply draft:
+  Thanks for telling us. A support specialist should review this possible safety issue before advising on use.
+
+========================================================================
+m12 | Service request status
+Handling: Status draft - review before use
+Ticket data: SR-40099 -> scheduled (exact match) | Refrigerator | visit 2026-12-12 10:00-13:00
+Reply draft:
+  Hi, your Refrigerator repair (ticket SR-40099) is currently scheduled. The visit is set for 2026-12-12 (10:00-13:00). These details are from the ticket export from Dec 11, 2026 at 7:00 AM.
+
+========================================================================
+m13 | Cancel my service request
+Handling: Human review - cancellation request
+Ticket data: SR-40126 -> scheduled (exact match) | Top-load washer | visit 2026-12-12 14:00-17:00
+Reply draft:
+  Thanks for the request. The cancellation still needs confirmation by our team; this message alone does not cancel the service.
+
+========================================================================
+m14 | Status update needed
+Handling: Human review - unmatched ticket
+Ticket data: SR-4011 -> no exact match
+Reply draft:
+  I couldn't find SR-4011 in the current service export. Please verify your service request number so its status can be checked.
+
+========================================================================
+m15 | Re: Re: Where is my technician?
+Handling: Human review - service escalation
+Ticket data: SR-40112 -> scheduled (exact match) | Split AC | visit 2026-12-11 10:00-13:00
+Reply draft:
+  I'm sorry this has been frustrating. A support lead should review the repeat visit or technician concern and follow up.
+
+========================================================================
+m16 | Partnership
+Handling: Human review - sales or partnership
+Ticket data: no service request number found
+Reply draft:
+  Thanks for reaching out. This message should be reviewed by the appropriate team.
+
+========================================================================
+m17 | Technician visit
+Handling: Status draft - review before use
+Ticket data: SR-40144 -> scheduled (exact match) | Split AC | visit 2026-12-12 14:00-17:00
+Reply draft:
+  Hi, your Split AC repair (ticket SR-40144) is currently scheduled. The visit is set for 2026-12-12 (14:00-17:00). These details are from the ticket export from Dec 11, 2026 at 7:00 AM.
+
+========================================================================
+m18 | Refund status KH-77960
+Handling: Human review - refund request
+Ticket data: no service request number found
+Reply draft:
+  Thanks for sharing order KH-77960. The available service-ticket data has no refund records, so I can't confirm the refund status or timing. The returns team would need to check the return and payment records.
+
+========================================================================
+m19 | Status
+Handling: Status draft - review before use
+Ticket data: SR-40118 -> scheduled (exact match) | Water purifier | visit 2026-12-13 10:00-13:00
+Reply draft:
+  Hi, your Water purifier repair (ticket SR-40118) is currently scheduled. The visit is set for 2026-12-13 (10:00-13:00). These details are from the ticket export from Dec 11, 2026 at 7:00 AM.
+
+========================================================================
+m20 | Wrong technician behaviour
+Handling: Human review - service escalation
+Ticket data: SR-40093 -> closed (exact match) | Front-load washer | visit 2026-12-10 10:00-13:00
+Reply draft:
+  I'm sorry this has been frustrating. A support lead should review the repeat visit or technician concern and follow up.
+
+========================================================================
+m21 | Service date?
+Handling: Human review - unmatched ticket
+Ticket data: SR-40160 -> no exact match
+Reply draft:
+  I couldn't find SR-40160 in the current service export. Please verify your service request number so its status can be checked.
+
+========================================================================
+m22 | Status please
+Handling: Status draft - review before use
+Ticket data: SR-40099 -> scheduled (exact match) | Refrigerator | visit 2026-12-12 10:00-13:00
+Reply draft:
+  Hi, your Refrigerator repair (ticket SR-40099) is currently scheduled. The visit is set for 2026-12-12 (10:00-13:00). These details are from the ticket export from Dec 11, 2026 at 7:00 AM.
+
+========================================================================
+m23 | Geyser installation
+Handling: Acknowledgement candidate - not sent
+Ticket data: no service request number found
+Reply draft:
+  Thanks for reaching out. A team member would need to confirm the installation booking steps. This message does not confirm an appointment.
+
+========================================================================
+m24 | service request
+Handling: Status draft - review before use
+Ticket data: SR-40133 -> scheduled (exact match) | Microwave | visit 2026-12-14 14:00-17:00
+Reply draft:
+  Hi, your Microwave repair (ticket SR-40133) is currently scheduled. The visit is set for 2026-12-14 (14:00-17:00). These details are from the ticket export from Dec 11, 2026 at 7:00 AM.
+
+SUMMARY
+Status drafts (review before use): 9
+Acknowledgement candidates: 1
+Messages requiring human review: 14
+Messages sent: 0

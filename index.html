@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Support Inbox Copilot</title>
+  <style>
+    :root { color-scheme: light; --ink:#202c2b; --muted:#687774; --line:#dfe7e3; --paper:#f4f7f4; --green:#176b55; --amber:#805a13; --red:#9b3d39; }
+    * { box-sizing:border-box; }
+    body { margin:0; background:var(--paper); color:var(--ink); font:15px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif; }
+    header { background:#fff; border-bottom:1px solid var(--line); padding:24px max(24px, calc((100vw - 1200px)/2)); }
+    h1 { font-size:24px; margin:0 0 4px; letter-spacing:-.03em; }
+    .sub, .muted { color:var(--muted); }
+    main { max-width:1200px; margin:24px auto; padding:0 20px 56px; }
+    .notice { padding:12px 16px; background:#fff7e5; border:1px solid #f0dca9; border-radius:10px; margin-bottom:20px; }
+    .metrics { display:grid; grid-template-columns:repeat(6,minmax(0,1fr)); gap:12px; margin-bottom:20px; }
+    .metric { background:white; border:1px solid var(--line); border-radius:12px; padding:16px; }
+    .metric strong { display:block; font-size:24px; line-height:1.2; }
+    .metric span { display:block; color:var(--muted); font-size:13px; margin-top:5px; }
+    .toolbar { display:flex; gap:10px; align-items:center; margin:18px 0; }
+    input, select, textarea, button { font:inherit; }
+    input[type=search], select { border:1px solid var(--line); border-radius:8px; padding:10px 12px; background:white; color:var(--ink); }
+    input[type=search] { flex:1; }
+    .cards { display:grid; gap:12px; }
+    article { background:white; border:1px solid var(--line); border-radius:12px; padding:18px; }
+    .top { display:flex; justify-content:space-between; gap:12px; align-items:flex-start; }
+    h2 { margin:0; font-size:17px; letter-spacing:-.01em; }
+    .meta { color:var(--muted); font-size:13px; margin-top:4px; }
+    .badges { display:flex; flex-wrap:wrap; gap:6px; justify-content:flex-end; }
+    .badge { font-size:12px; font-weight:650; border-radius:999px; padding:4px 9px; background:#edf1ef; color:#40514d; white-space:nowrap; }
+    .badge.review { background:#fff3db; color:var(--amber); }
+    .badge.draft { background:#e4f2ec; color:var(--green); }
+    .badge.high { background:#f9e8e6; color:var(--red); }
+    .grid { display:grid; grid-template-columns:1fr 1fr; gap:16px; margin-top:16px; }
+    .label { display:block; font-size:12px; font-weight:700; color:var(--muted); text-transform:uppercase; letter-spacing:.06em; margin-bottom:5px; }
+    .reason { padding:11px 12px; background:#f7f9f7; border-radius:8px; margin:0; }
+    .source { margin-top:8px; color:var(--muted); font-size:13px; }
+    details { margin-top:14px; }
+    summary { cursor:pointer; color:var(--green); font-weight:650; }
+    .original { white-space:pre-wrap; background:#f7f9f7; border-radius:8px; padding:12px; margin:8px 0 0; }
+    textarea { display:block; width:100%; min-height:100px; resize:vertical; padding:11px 12px; border:1px solid var(--line); border-radius:8px; background:#fff; color:var(--ink); }
+    .note { margin-top:10px; min-height:64px; }
+    .actions { display:flex; align-items:center; gap:8px; flex-wrap:wrap; margin-top:10px; }
+    button { border:0; border-radius:8px; padding:9px 13px; background:var(--green); color:white; cursor:pointer; font-weight:650; }
+    button.secondary { background:#e9efec; color:var(--ink); }
+    button:disabled { opacity:.55; cursor:wait; }
+    .save-state { color:var(--muted); font-size:13px; }
+    footer { color:var(--muted); font-size:12px; text-align:center; padding:20px; }
+    @media (max-width:750px) { .metrics { grid-template-columns:repeat(2,1fr); } .grid { grid-template-columns:1fr; } .top { display:block; } .badges { justify-content:flex-start; margin-top:9px; } }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Support inbox review</h1>
+    <div class="sub">Kelvin Home Appliances · synthetic sample · 11 Dec 2026</div>
+  </header>
+  <main>
+    <div class="notice"><strong>Review demo:</strong> all replies are drafts. Nothing is sent. Ticket facts come from the supplied export, last updated at 07:00 on 11 Dec 2026.</div>
+    <section class="metrics" aria-label="Inbox counts">
+      <div class="metric"><strong id="count-total">—</strong><span>Messages processed</span></div>
+      <div class="metric"><strong id="count-drafts">—</strong><span>Exact-match status drafts</span></div>
+      <div class="metric"><strong id="count-acks">—</strong><span>Acknowledgement drafts</span></div>
+      <div class="metric"><strong id="count-review">—</strong><span>Flagged for investigation</span></div>
+      <div class="metric"><strong id="count-reviewed">—</strong><span>Reviewed by team</span></div>
+      <div class="metric"><strong id="count-sent">0</strong><span>Actually sent (offline demo)</span></div>
+    </section>
+    <div class="muted">Replies start with the rule-based demo or your saved edits. Generate an AI draft with DeepSeek, then edit and save it for review. Nothing is sent.</div>
+    <div class="muted" id="ai-help"></div>
+    <div class="toolbar">
+      <input id="search" type="search" placeholder="Search subject, message, or ticket">
+      <select id="filter" aria-label="Filter messages">
+        <option value="all">All messages</option>
+        <option value="draft">Status drafts</option>
+        <option value="ack">Fallback acknowledgements</option>
+        <option value="review">Flagged for investigation</option>
+        <option value="reviewed">Reviewed</option>
+      </select>
+    </div>
+    <section id="cards" class="cards" aria-live="polite"></section>
+  </main>
+  <footer>Local prototype · sample data only · no connected inbox or live ticket system</footer>
+  <script>
+    let rows = [];
+    let config = {deepseek_available:false};
+    // Keep unsaved edits when searching, filtering, or saving another message.
+    const pendingEdits = new Map();
+    const esc = value => String(value ?? "").replace(/[&<>"']/g, char => ({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[char]));
+    const dateText = value => { try { return new Date(value).toLocaleString(); } catch { return value || ""; } };
+    function updateCounts() {
+      document.querySelector("#count-total").textContent = rows.length;
+      document.querySelector("#count-drafts").textContent = rows.filter(row => row.auto_reply_candidate).length;
+      document.querySelector("#count-acks").textContent = rows.filter(row => row.auto_ack_candidate).length;
+      document.querySelector("#count-review").textContent = rows.filter(row => row.decision === "human_review").length;
+      document.querySelector("#count-reviewed").textContent = rows.filter(row => row.review?.reviewed && !pendingEdits.has(row.id)).length;
+      document.querySelector("#count-sent").textContent = "0";
+    }
+    function render() {
+      const search = document.querySelector("#search").value.toLowerCase();
+      const filter = document.querySelector("#filter").value;
+      const filtered = rows.filter(row => {
+        const haystack = `${row.id} ${row.subject} ${row.body} ${row.ticket_id}`.toLowerCase();
+        if (!haystack.includes(search)) return false;
+        if (filter === "draft" && !row.auto_reply_candidate) return false;
+        if (filter === "ack" && !row.auto_ack_candidate) return false;
+        if (filter === "review" && row.decision !== "human_review") return false;
+        if (filter === "reviewed" && (!row.review?.reviewed || pendingEdits.has(row.id))) return false;
+        return true;
+      });
+      const cards = document.querySelector("#cards");
+      if (!filtered.length) { cards.innerHTML = '<p class="muted">No matching messages.</p>'; return; }
+      cards.innerHTML = filtered.map(row => {
+        const review = pendingEdits.get(row.id) || row.review || {};
+        const decisionBadge = row.auto_reply_candidate ? '<span class="badge draft">Ticket status draft</span>' : row.auto_ack_candidate ? '<span class="badge draft">Fallback acknowledgement</span>' : '<span class="badge review">Human review</span>';
+        const riskBadge = row.confidence === "high" && !row.auto_reply_candidate ? '<span class="badge high">Escalation or sensitive</span>' : '';
+        const reviewedBadge = review.reviewed ? '<span class="badge reviewed-badge">Reviewed</span>' : '';
+        const lookup = row.ticket_lookup?.found ? row.ticket_lookup.ticket : null;
+        const ticketLine = lookup
+          ? `Exact match: <strong>${esc(lookup.ticket)}</strong> · ${esc(lookup.product)} · status <strong>${esc(lookup.status)}</strong>${lookup.visit_date ? ` · visit ${esc(lookup.visit_date)} ${esc(lookup.slot || "")}` : " · no visit date in export"} · snapshot ${esc(row.ticket_lookup.exported_at)}`
+          : row.ticket_id ? `No exact ticket match for <strong>${esc(row.ticket_id)}</strong> · snapshot ${esc(row.ticket_lookup?.exported_at || "")}` : 'No ticket number found in the message.';
+        return `<article data-id="${esc(row.id)}">
+          <div class="top"><div><h2>${esc(row.id)} · ${esc(row.subject)}</h2><div class="meta">Received ${esc(dateText(row.received))} · ${esc(row.category)}</div></div><div class="badges">${decisionBadge}${riskBadge}${reviewedBadge}</div></div>
+          <details><summary>View original email</summary><p class="original">${esc(row.body)}</p></details>
+          <div class="grid"><div><span class="label">Why this handling</span><p class="reason">${esc(row.reason)}</p><div class="source">${ticketLine}</div></div>
+          <div><label class="label draft-label" for="draft-${esc(row.id)}">${pendingEdits.has(row.id) ? "Unsaved reply" : review.reply_draft != null ? "Saved reply" : "Rule-based reply"} · editable</label><textarea id="draft-${esc(row.id)}" class="draft-input">${esc(review.reply_draft ?? row.reply_draft)}</textarea><label class="label" for="note-${esc(row.id)}" style="margin-top:10px">Reviewer note</label><textarea id="note-${esc(row.id)}" class="note" placeholder="Optional correction or reason">${esc(review.reviewer_note || "")}</textarea>
+          <div class="actions"><button class="save-button" data-action="save" data-id="${esc(row.id)}">Save and mark reviewed</button>${row.ai_eligible && config.deepseek_available ? `<button class="secondary ai-button" data-action="deepseek" data-id="${esc(row.id)}">Generate AI draft</button>` : ""}<span class="save-state" id="save-${esc(row.id)}">${pendingEdits.has(row.id) ? "Unsaved changes" : review.reviewed ? "Saved for review · not sent" : "Not reviewed"}</span></div></div></div>
+        </article>`;
+      }).join("");
+    }
+    async function saveReview(id) {
+      const card = document.querySelector(`article[data-id="${CSS.escape(id)}"]`);
+      const state = document.querySelector(`#save-${CSS.escape(id)}`);
+      const button = card.querySelector(".save-button"); button.disabled = true; state.textContent = "Saving…";
+      try {
+        const response = await fetch("/api/review", {method:"POST", headers:{"Content-Type":"application/json"}, body:JSON.stringify({id, reviewed:true, reply_draft:card.querySelector(".draft-input").value, reviewer_note:card.querySelector(".note").value})});
+        const data = await response.json(); if (!response.ok) throw new Error(data.error || "Save failed");
+        pendingEdits.delete(id);
+        state.textContent = "Saved for review · not sent"; await loadRows();
+      } catch (error) { state.textContent = error.message; }
+      finally { button.disabled = false; }
+    }
+    async function generateWithAI(id) {
+      const card = document.querySelector(`article[data-id="${CSS.escape(id)}"]`);
+      const button = card.querySelector(".ai-button"); const state = document.querySelector(`#save-${CSS.escape(id)}`);
+      button.disabled = true; state.textContent = "Asking DeepSeek…";
+      try {
+        const response = await fetch("/api/deepseek", {method:"POST", headers:{"Content-Type":"application/json"}, body:JSON.stringify({id})});
+        const data = await response.json(); if (!response.ok) throw new Error(data.error || "Generation failed");
+        card.querySelector(".draft-input").value = data.reply_draft;
+        rememberEdit(card);
+        card.querySelector(".draft-label").textContent = data.reply_source === "model_with_ticket_lookup" ? "AI reply · not saved" : "Rule-based fallback · not saved";
+        const used = (data.tool_lookups || []).filter(item => item.found).map(item => item.ticket.ticket);
+        const misses = (data.tool_lookups || []).filter(item => !item.found).map(item => item.requested_id).filter(Boolean);
+        state.textContent = used.length ? `AI draft used exact ticket lookup: ${used.join(", ")} · review before saving` : misses.length ? `No exact match for ${misses.join(", ")}; using safe ask/verify reply` : "No ticket lookup needed; review the draft before saving";
+      } catch (error) { state.textContent = error.message; }
+      finally { button.disabled = false; }
+    }
+    function rememberEdit(card) {
+      pendingEdits.set(card.dataset.id, {
+        reviewed: false,
+        reply_draft: card.querySelector(".draft-input").value,
+        reviewer_note: card.querySelector(".note").value
+      });
+      card.querySelector(".reviewed-badge")?.remove();
+      card.querySelector(".draft-label").textContent = "Unsaved reply · editable";
+      card.querySelector(".save-state").textContent = "Unsaved changes";
+      updateCounts();
+    }
+    document.querySelector("#cards").addEventListener("input", event => {
+      if (event.target.matches("textarea")) rememberEdit(event.target.closest("article"));
+    });
+    document.querySelector("#cards").addEventListener("click", event => {
+      const button = event.target.closest("button[data-action]"); if (!button) return;
+      if (button.dataset.action === "save") saveReview(button.dataset.id);
+      if (button.dataset.action === "deepseek") generateWithAI(button.dataset.id);
+    });
+    async function loadRows() {
+      const [resultsResponse, configResponse] = await Promise.all([fetch("/api/results"), fetch("/api/config")]);
+      rows = await resultsResponse.json(); config = await configResponse.json(); updateCounts(); render();
+      document.querySelector("#ai-help").textContent = config.deepseek_available ? "AI drafting is available for service-status questions. Messages needing investigation stay with the team." : "AI drafting is off. Set DEEPSEEK_API_KEY before starting the app to enable it for service-status questions.";
+    }
+    document.querySelector("#search").addEventListener("input", render);
+    document.querySelector("#filter").addEventListener("change", render);
+    loadRows().catch(error => { document.querySelector("#cards").textContent = `Could not load inbox: ${error.message}`; });
+  </script>
+</body>
+</html>
